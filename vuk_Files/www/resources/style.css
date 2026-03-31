@@ -1,0 +1,23 @@
+@keyframes entradaSuave {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vuk-animacion {
+    animation: entradaSuave 0.8s ease-out forwards;
+}
+
+.retraso-1 { animation-delay: 0.2s; }
+.retraso-2 { animation-delay: 0.4s; }
+
+
+.card {
+    border-radius: 20px !important;
+    border: 2px solid #0d6efd;
+}

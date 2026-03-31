@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_libreria
+    restart: always
+    environment:
+      MYSQL_DATABASE: libreria
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db:/var/lib/mysql
+
+  web:
+    image: php:8.2-apache
+    container_name: php_libreria
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./www:/var/www/html
+    depends_on:
+      - db
+    # Comando para instalar PDO MySQL al iniciar
+    entrypoint: >
+      sh -c "docker-php-ext-install pdo pdo_mysql && apache2-foreground"
